@@ -1,0 +1,37 @@
+base_url: "https://capitaliq.spglobal.com"
+
+browser:
+  name: chrome
+  headless: false
+  download_directory: outputs/Export_Downloads
+  window_size: [1920, 1080]
+  page_load_timeout_seconds: 30
+  capabilities: {}
+
+grid:
+  enabled: false
+  url: null
+
+reporting:
+  junit_xml: outputs/reports/results.xml
+
+reruns: 0
+
+chart_test:
+  timeout: 10
+  login:
+    path: "https://www.capitaliq.spglobal.com/web/login?ignoreIDMContext=1"
+    username: "input[name='identifier']"
+    next: "input[type='submit']"
+    password: "input[type='password']"
+    submit: "button[type='submit'], input[type='submit']"
+    signed_in: "[data-testid='app-shell']"
+  section_toggle_xpath: "//button[.//span[normalize-space(.)='Filters']]"
+  ready: "[data-testid='private-market-benchmarks']"
+  loading: null
+  heading: "//*[self::h1 or self::h2][normalize-space(.)='Private Market Benchmarks']"
+  section_root: "main.spg-layout__content"
+  first_button: "following::button[@data-chart-control]"
+  control_index: 0
+  options: ".dropdown-item"
+  chart_container: null
